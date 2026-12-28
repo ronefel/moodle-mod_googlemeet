@@ -49,5 +49,16 @@ function xmldb_googlemeet_upgrade($oldversion) {
         upgrade_mod_savepoint(true, 2023042200, 'googlemeet');
     }
 
+    if ($oldversion < 2026122800) {
+
+        // The event ID holds the event and the calendar's address, which can be longer than 100 characters.
+        $table = new xmldb_table('googlemeet');
+        $field = new xmldb_field('eventid', XMLDB_TYPE_CHAR, '255', null, null, null, null, 'timemodified');
+        $dbman->change_field_precision($table, $field);
+
+        // Googlemeet savepoint reached.
+        upgrade_mod_savepoint(true, 2026122800, 'googlemeet');
+    }
+
     return true;
 }

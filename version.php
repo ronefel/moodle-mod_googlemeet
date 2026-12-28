@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_googlemeet';
-$plugin->release = '2.1.1';
-$plugin->version = 2023050101;
-$plugin->requires = 2019052000; // Moodle 3.7.
+$plugin->release = '2.2.0';
+$plugin->version = 2026122800;
+$plugin->requires = 2023042400; // Moodle 4.2.
 $plugin->maturity = MATURITY_STABLE;

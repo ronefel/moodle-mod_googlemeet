@@ -15,7 +15,7 @@ To learn how to set up an OAuth 2 service for Google, click [here](https://githu
 </div>
 
 ## Requirements
-Moodle 3.7+
+Moodle 4.2+
 
 PHP 7.0+
 
@@ -25,7 +25,7 @@ PHP 7.0+
 3.  Go to Site Administrator > Notification
 4.  Install the plugin
 
-This module is intended for Moodle 3.7 and above.
+This module is intended for Moodle 4.2 and above.
 
 ## Security
 

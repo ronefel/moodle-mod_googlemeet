@@ -23,9 +23,14 @@
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use core_external\external_api;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
+
 defined('MOODLE_INTERNAL') || die();
 
-require_once("$CFG->libdir/externallib.php");
 require_once("$CFG->dirroot/mod/googlemeet/lib.php");
 
 /**
@@ -110,12 +115,12 @@ class mod_googlemeet_external extends external_api {
 
         foreach ($googlemeetrecordings as $googlemeetrecording) {
             if (!in_array($googlemeetrecording->recordingid, $fileids)) {
-                $deleterecordings['id'] = $googlemeetrecording->id;
+                $deleterecordings[] = $googlemeetrecording->id;
             }
         }
 
         if ($deleterecordings) {
-            $DB->delete_records('googlemeet_recordings', $deleterecordings);
+            $DB->delete_records_list('googlemeet_recordings', 'id', $deleterecordings);
         }
 
         if ($updaterecordings) {

@@ -313,12 +313,12 @@ function sync_recordings($googlemeetid, $files) {
 
     foreach ($googlemeetrecordings as $googlemeetrecording) {
         if (!in_array($googlemeetrecording->recordingid, $fileids)) {
-            $deleterecordings['id'] = $googlemeetrecording->id;
+            $deleterecordings[] = $googlemeetrecording->id;
         }
     }
 
     if ($deleterecordings) {
-        $DB->delete_records('googlemeet_recordings', $deleterecordings);
+        $DB->delete_records_list('googlemeet_recordings', 'id', $deleterecordings);
     }
 
     if ($updaterecordings) {
